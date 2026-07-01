@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fajr Routine Reference</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2933;
+      --muted: #64707d;
+      --line: #d9e1e7;
+      --paper: #fbfaf7;
+      --panel: #ffffff;
+      --soft: #eef6f2;
+      --soft-2: #f5efe6;
+      --green: #287a5d;
+      --blue: #2f6f9f;
+      --red: #b24d43;
+      --gold: #a76e1d;
+      --shadow: 0 18px 45px rgba(42, 52, 63, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(40, 122, 93, .12), transparent 32rem),
+        linear-gradient(135deg, #fbfaf7 0%, #f5f8fb 52%, #faf6ee 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 42px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #173f36;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(23, 63, 54, .22);
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.2vw, 2.35rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .print {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      min-width: 72px;
+      height: 42px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(42, 52, 63, .08);
+      font-size: .92rem;
+      font-weight: 800;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .hero-main,
+    .hero-side,
+    .section,
+    .card {
+      border: 1px solid rgba(217, 225, 231, .9);
+      background: rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      border-radius: 8px;
+    }
+
+    .hero-main {
+      padding: clamp(22px, 3vw, 34px);
+      min-height: 270px;
+      display: grid;
+      align-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main:after {
+      content: "";
+      position: absolute;
+      inset: auto 24px 24px auto;
+      width: 210px;
+      height: 210px;
+      background:
+        linear-gradient(90deg, rgba(40, 122, 93, .18) 1px, transparent 1px),
+        linear-gradient(rgba(40, 122, 93, .18) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transform: rotate(-8deg);
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    .hero-main h2 {
+      margin: 0;
+      max-width: 720px;
+      font-size: clamp(2rem, 4.7vw, 4.6rem);
+      line-height: .96;
+      letter-spacing: 0;
+    }
+
+    .hero-main .summary {
+      max-width: 650px;
+      margin: 18px 0 0;
+      color: #44515d;
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+    }
+
+    .hero-side {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px solid rgba(40, 122, 93, .18);
+    }
+
+    .metric:nth-child(2) {
+      background: #eef4fb;
+      border-color: rgba(47, 111, 159, .18);
+    }
+
+    .metric:nth-child(3) {
+      background: var(--soft-2);
+      border-color: rgba(167, 110, 29, .18);
+    }
+
+    .metric .label {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 3px;
+      font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+      line-height: 1.1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .section {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section h3 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      letter-spacing: 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .slot {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 14px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      min-height: 74px;
+    }
+
+    .time {
+      font-weight: 800;
+      color: var(--green);
+      font-size: .98rem;
+    }
+
+    .slot strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 1rem;
+    }
+
+    .slot p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      box-shadow: none;
+      padding: 15px;
+      min-height: 150px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .card ul,
+    .compact-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .card li,
+    .compact-list li {
+      margin: 6px 0;
+    }
+
+    .plate {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .plate-part {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .plate-part strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .plate-part span {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .rule {
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .rule strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .rule p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 9px;
+    }
+
+    label.check {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: #37424d;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      margin-top: 2px;
+    }
+
+    .note {
+      padding: 14px;
+      border-left: 4px solid var(--green);
+      background: #f1f8f4;
+      border-radius: 0 8px 8px 0;
+      color: #365047;
+    }
+
+    .danger {
+      border-left-color: var(--red);
+      background: #fff3f1;
+      color: #61413d;
+    }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+      padding: 8px 0 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      main {
+        width: min(100% - 22px, 1180px);
+        padding-top: 18px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .brand {
+        align-items: flex-start;
+      }
+
+      .mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .hero-main {
+        min-height: 250px;
+      }
+
+      .slot {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .plate,
+      .rule-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      main {
+        width: 100%;
+        padding: 0;
+      }
+
+      .print {
+        display: none;
+      }
+
+      .hero-main,
+      .hero-side,
+      .section,
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">4:30</div>
+        <div>
+          <h1>Fajr Routine Reference</h1>
+          <p>A realistic reset for sleep, work, food, movement, and family time.</p>
+        </div>
+      </div>
+      <button class="print" type="button" onclick="window.print()">Print</button>
+    </div>
+
+    <section class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">Anchor the day</p>
+        <h2>Fajr starts the routine. The bed does not restart it.</h2>
+        <p class="summary">The whole plan is built around the real constraint: waking at 4:30 AM. The main win is simple: stay out of bed after Fajr, protect the morning, and let the night become boring enough for sleep.</p>
+      </div>
+      <aside class="hero-side" aria-label="Daily anchors">
+        <div class="metric">
+          <span class="label">Wake</span>
+          <strong>4:30 AM</strong>
+        </div>
+        <div class="metric">
+          <span class="label">Deep work</span>
+          <strong>7:30 AM</strong>
+        </div>
+        <div class="metric">
+          <span class="label">Sleep target</span>
+          <strong>10:30 PM</strong>
+        </div>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <div>
+        <section class="section">
+          <h3>Ideal Day</h3>
+          <div class="timeline">
+            <div class="slot">
+              <div class="time">4:30 AM</div>
+              <div><strong>Wake for Fajr</strong><p>Pray, drink water, leave the bed. Sit somewhere else if you feel sleepy.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">5:00 AM</div>
+              <div><strong>Quiet start</strong><p>Quran, dhikr, dua, light reading, or planning. No scrolling.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">5:30 AM</div>
+              <div><strong>Walk or workout</strong><p>30 to 45 minute walk, or a simple home strength session.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">6:30 AM</div>
+              <div><strong>Shower and reset</strong><p>Freshen up so your brain knows the day has started.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">7:00 AM</div>
+              <div><strong>Breakfast</strong><p>Eggs with roti and banana, or oats/chira with milk and fruit.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">7:30 AM</div>
+              <div><strong>Deep work block</strong><p>One serious task. No YouTube, no random research, no social media.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">10:30 AM</div>
+              <div><strong>Tea and short break</strong><p>Tea or coffee is fine here. Keep sugar controlled.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">11:00 AM</div>
+              <div><strong>Second work block</strong><p>Continue delivery work before the afternoon energy dip arrives.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">1:00 PM</div>
+              <div><strong>Lunch and prayer break</strong><p>Eat properly. Controlled rice, protein, vegetables, and dal.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">2:00 PM</div>
+              <div><strong>Optional nap</strong><p>20 to 30 minutes only. No long sleep that pushes bedtime late.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">3:00 PM</div>
+              <div><strong>Light work and admin</strong><p>Emails, reviews, smaller tasks, planning, errands.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">6:00 PM</div>
+              <div><strong>Family and decompression</strong><p>Walk, family time, light chores, Maghrib, and a calmer evening.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">7:30 PM</div>
+              <div><strong>Dinner</strong><p>Keep it lighter than lunch. Avoid a heavy late-night meal.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">8:30 PM</div>
+              <div><strong>Meeting</strong><p>Show up prepared. Keep post-meeting work bounded.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">9:30 PM</div>
+              <div><strong>Shutdown</strong><p>Write tomorrow's first task, set clothes, close work loops.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">10:00 PM</div>
+              <div><strong>Phone away</strong><p>Charge it away from the bed. No scrolling in bed.</p></div>
+            </div>
+            <div class="slot">
+              <div class="time">10:30 PM</div>
+              <div><strong>Sleep target</strong><p>Perfect is not required. Protect the direction.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Meals</h3>
+          <div class="cards">
+            <div class="card">
+              <h4>Breakfast</h4>
+              <ul>
+                <li>2 eggs, 1 to 2 roti, banana</li>
+                <li>Oats or chira, milk, banana, nuts</li>
+                <li>Dal or vegetables, roti, egg</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Lunch</h4>
+              <ul>
+                <li>Rice, but controlled</li>
+                <li>Fish, chicken, egg, dal, or beef sometimes</li>
+                <li>Vegetables or salad first</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Dinner</h4>
+              <ul>
+                <li>Protein plus vegetables</li>
+                <li>Small rice or roti portion</li>
+                <li>Finish before the evening gets too late</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Plate Rule</h3>
+          <div class="plate">
+            <div class="plate-part"><strong>Half plate</strong><span>Vegetables or salad. This makes meals filling without making them heavy.</span></div>
+            <div class="plate-part"><strong>Quarter plate</strong><span>Protein: fish, chicken, egg, dal, beef, or mutton sometimes.</span></div>
+            <div class="plate-part"><strong>Quarter plate</strong><span>Rice or roti. Do not remove it completely, just stop the mountain portion.</span></div>
+            <div class="plate-part"><strong>Snack options</strong><span>Fruit, yogurt, nuts, boiled egg, chola, cucumber, muri with onion and chili.</span></div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="section">
+          <h3>Daily Checklist</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"><span>Stayed out of bed after Fajr</span></label>
+            <label class="check"><input type="checkbox"><span>No phone scrolling before breakfast</span></label>
+            <label class="check"><input type="checkbox"><span>Walked or trained for at least 20 minutes</span></label>
+            <label class="check"><input type="checkbox"><span>Ate breakfast with protein</span></label>
+            <label class="check"><input type="checkbox"><span>Finished one serious work block before noon</span></label>
+            <label class="check"><input type="checkbox"><span>Kept rice portion controlled</span></label>
+            <label class="check"><input type="checkbox"><span>Phone away by 10:00 PM</span></label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Movement Plan</h3>
+          <div class="rule-grid">
+            <div class="rule"><strong>5 days</strong><p>Walk 30 to 45 minutes after Fajr.</p></div>
+            <div class="rule"><strong>3 days</strong><p>Squat, push-up, plank, glute bridge, stretch.</p></div>
+            <div class="rule"><strong>Bad day</strong><p>Walk 10 minutes. Keep the chain alive.</p></div>
+            <div class="rule"><strong>Best day</strong><p>Walk plus 20 minutes strength training.</p></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Strength Session</h3>
+          <ul class="compact-list">
+            <li>Squat: 3 sets of 10</li>
+            <li>Push-up or knee push-up: 3 sets of 8</li>
+            <li>Plank: 3 sets of 20 seconds</li>
+            <li>Glute bridge: 3 sets of 12</li>
+            <li>Stretch: 5 minutes</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h3>Minimum Day</h3>
+          <div class="note">
+            Wake for Fajr, avoid going back to sleep if possible, walk 10 minutes, eat 2 proper meals, and keep sleep before midnight. That day still counts.
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Red Lines</h3>
+          <div class="note danger">
+            No scrolling in bed after Fajr. No scrolling in bed at night. Those two moments are the routine breakers.
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>7 Day Reset</h3>
+          <ul class="compact-list">
+            <li>Days 1 to 3: stay awake after Fajr and walk 10 to 20 minutes.</li>
+            <li>Days 4 to 5: add proper breakfast and one deep work block.</li>
+            <li>Days 6 to 7: move phone away by 10:00 PM and aim for 10:30 PM sleep.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <p class="footer">Designed for a remote-work routine in Bangladesh with Fajr at 4:30 AM and an 8:30 PM meeting.</p>
+  </main>
+</body>
+</html>
